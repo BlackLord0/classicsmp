@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic SMP — ванильный сервер Minecraft</title>
+<meta name="description" content="Ванильный SMP-сервер Minecraft 1.21.11 с системой Силы, данжами и легендарками. IP: classicsmp.fun">
+<meta name="theme-color" content="#05080F">
+<meta property="og:title" content="Classic SMP"><meta property="og:description" content="Ванильный SMP-сервер Minecraft 1.21.11 с системой Силы, данжами и легендарками. IP: classicsmp.fun"><meta property="og:url" content="https://classicsmp.fun/"><meta property="og:image" content="https://classicsmp.fun/a/e3e8843968.png">
+<link rel="icon" href="a/e3e8843968.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"MC";src:url(a/63801d67b8.ttf) format("truetype");font-display:swap}
+body{margin:0;background:#05080F}a{color:#66D9FF}a:hover{color:#BDEEFF}
+@keyframes fl{0%,100%{transform:translate3d(0,0,0) rotate(var(--r,0deg))}50%{transform:translate3d(0,-26px,0) rotate(calc(var(--r,0deg) + 8deg))}}
+@keyframes sp{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+@keyframes ri{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-520px);opacity:0}}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes sh{to{background-position:200% 0}}@keyframes bk{50%{opacity:.25}}@keyframes bm{0%,100%{opacity:.3}50%{opacity:.9}}
+@keyframes up{from{opacity:0;transform:translateY(34px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes gl{0%,100%{box-shadow:0 0 0 1px rgba(102,217,255,.35),0 10px 40px rgba(10,108,255,.25)}50%{box-shadow:0 0 0 1px rgba(102,217,255,.8),0 10px 70px rgba(10,108,255,.6)}}
+@keyframes dr{0%{transform:translateY(-300px) rotate(-8deg);opacity:0}50%{transform:translateY(0) rotate(0);opacity:1}58%{transform:translateY(-18px)}66%,90%{transform:translateY(0)}100%{transform:translateY(0);opacity:0}}
+@keyframes rg{0%,48%{transform:scale(.3);opacity:0}52%{opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}
+@keyframes orb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(140px,-90px) scale(1.18)}100%{transform:translate(-90px,70px) scale(.92)}}
+@keyframes st{to{background-position:640px 320px,320px 640px,-480px 240px}}
+.fl{animation:fl 8s ease-in-out infinite}.cube{transform-style:preserve-3d;animation:sp 16s linear infinite}.pt{animation:ri linear infinite}.mq{animation:mq 40s linear infinite}.bk{animation:bk 1.6s ease-in-out infinite}.bm{animation:bm 2.4s ease-in-out infinite}
+.up{animation:up 1.1s cubic-bezier(.16,.8,.24,1) both}.gl{animation:gl 3.2s ease-in-out infinite}.dr{animation:dr 5s cubic-bezier(.3,.7,.25,1) infinite}.rg{animation:rg 5s ease-out infinite}.orb{animation:orb 22s ease-in-out infinite alternate;filter:blur(90px)}
+.stars{background-image:radial-gradient(1.6px 1.6px at 20% 30%,#cfefff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 70% 80%,#8fd8ff 50%,transparent 51%),radial-gradient(1px 1px at 45% 60%,#fff 50%,transparent 51%);background-size:320px 320px,260px 260px,190px 190px;animation:st 120s linear infinite}
+.grid{background-image:linear-gradient(rgba(102,217,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(102,217,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%)}
+.sh{background:linear-gradient(90deg,#66D9FF,#0A6CFF 40%,#9BE6FF 60%,#66D9FF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+.glass{background:rgba(12,20,36,.55);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.spot{background:radial-gradient(560px circle at var(--mx,50%) var(--my,300px),rgba(102,217,255,.12),transparent 60%)}
+.cur{left:var(--mx,50%);top:var(--my,300px);transition:left .9s cubic-bezier(.16,.8,.24,1),top .9s cubic-bezier(.16,.8,.24,1);filter:blur(40px)}
+.card{position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.16,.8,.24,1),border-color .5s,box-shadow .5s}.card:hover{transform:translateY(-8px);border-color:rgba(102,217,255,.5)!important;box-shadow:0 24px 60px rgba(10,108,255,.22)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),rgba(102,217,255,.18),transparent 65%)}.card:hover::before{opacity:1}
+.btn{transition:transform .35s cubic-bezier(.16,.8,.24,1),background .35s,box-shadow .35s}.btn:hover{transform:translateY(-3px) scale(1.02)}
+a:focus,button:focus{outline:none!important}a:focus-visible,button:focus-visible{outline:2px solid rgba(189,238,255,.75)!important;outline-offset:4px!important}
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+.ts{display:none}
+.hd{container-type:inline-size}.hd-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tabs{position:relative;display:flex;flex-wrap:nowrap;gap:2px;padding:6px;box-sizing:border-box;border-radius:20px;border:1px solid rgba(102,217,255,.18);box-shadow:0 14px 44px rgba(0,8,30,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.tab,.tab:hover{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;box-sizing:border-box;border-radius:14px;color:#C9DAEE;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:color .45s cubic-bezier(.22,.8,.24,1),transform .45s cubic-bezier(.22,.8,.24,1)}
+.tab:hover,.tab[data-on]{color:#fff}.tab:active{transform:scale(.95)}
+.ind{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:60px;border-radius:14px;opacity:0;pointer-events:none;background:linear-gradient(135deg,rgba(102,217,255,.34),rgba(10,108,255,.5));box-shadow:inset 0 0 0 1px rgba(155,230,255,.4),0 6px 24px rgba(10,108,255,.4);transition:transform .6s cubic-bezier(.22,.9,.24,1),width .6s cubic-bezier(.22,.9,.24,1),opacity .4s}
+@container (max-width:720px){.hd-in{flex-direction:column;gap:16px}.hd-in img{height:52px!important}.tabs{width:100%;gap:0;padding:5px;border-radius:18px}.tab,.tab:hover{flex:1 1 auto;padding:0 4px;font-size:clamp(12px,3.3cqw,15px)}.ind{top:5px;bottom:5px}}@container (max-width:560px){.tl{display:none}.ts{display:inline}.tab,.tab:hover{padding:0 2px;font-size:clamp(11.5px,3.25cqw,15px)}}
+.buy::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.buy:hover{color:#04101F;box-shadow:0 18px 60px rgba(47,139,255,.6)}.buy:active{transform:scale(.97)}.arr{transition:transform .5s cubic-bezier(.22,.8,.24,1)}.buy:hover .arr{transform:translateX(7px)}
+.sky{background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.35) 55%,rgba(5,8,15,.05)),url(a/2497d3d7d4.jpg) center/cover;image-rendering:pixelated}.neth{background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.35) 55%,rgba(5,8,15,.05)),url(a/75c26de25a.jpg) center/cover;image-rendering:pixelated}
+.land{background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.35) 55%,rgba(5,8,15,.05)),url(a/af3fb0a945.jpg) center/cover;image-rendering:pixelated}.undr{background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.35) 55%,rgba(5,8,15,.05)),url(a/0a1fd36db5.png) center/cover;image-rendering:pixelated}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@keyframes pr{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}@keyframes mn{0%,100%{box-shadow:0 0 30px 6px rgba(255,40,60,.55),inset -10px -8px 0 rgba(0,0,0,.25)}50%{box-shadow:0 0 70px 18px rgba(255,40,60,.85),inset -10px -8px 0 rgba(0,0,0,.25)}}@keyframes tw{0%,100%{transform:rotate(-12deg) scale(1);filter:drop-shadow(0 0 8px rgba(255,200,80,.6))}50%{transform:rotate(12deg) scale(1.08);filter:drop-shadow(0 0 22px rgba(255,200,80,1))}}
+.pr{animation:pr 2.2s ease-out infinite}.mn{animation:mn 3.4s ease-in-out infinite}.tw{animation:tw 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div data-mousemove="move" style="position: relative; overflow: hidden; min-height: 100vh; background: #05080F; color: #E8F1FF; font-family: 'Golos Text', system-ui, sans-serif">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none">
+<div class="stars" style="position: absolute; inset: 0; opacity: 0.55"></div>
+<div class="grid" style="position: absolute; left: 0; right: 0; top: 0; height: 1200px"></div>
+<div class="orb" style="position: absolute; left: -10%; top: -160px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, #0A6CFF, transparent 70%); opacity: 0.55"></div>
+<div class="orb" style="position: absolute; right: -12%; top: 260px; width: 680px; height: 680px; border-radius: 50%; background: radial-gradient(circle, #66D9FF, transparent 70%); opacity: 0.35; animation-delay: -7s"></div>
+<div class="orb" style="position: absolute; left: 20%; top: 1500px; width: 820px; height: 820px; border-radius: 50%; background: radial-gradient(circle, #4B3BFF, transparent 70%); opacity: 0.3; animation-delay: -12s"></div>
+<div class="orb" style="position: absolute; right: -8%; top: 2500px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, #0A6CFF, transparent 70%); opacity: 0.4; animation-delay: -4s"></div>
+<div class="orb" style="position: absolute; left: -12%; top: 3300px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, #FE2C55, transparent 70%); opacity: 0.18; animation-delay: -16s"></div>
+<div class="orb" style="position: absolute; left: 30%; top: 4600px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, #66D9FF, transparent 70%); opacity: 0.28; animation-delay: -9s"></div>
+<div class="cur" style="position: absolute; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(circle, rgba(10,108,255,0.55), transparent 65%)"></div>
+</div>
+<div class="spot" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none"></div>
+
+<div style="position: relative; z-index: 2">
+
+<header class="hd" style="max-width: 1240px; margin: 0 auto; padding: 22px 24px"><div class="hd-in">
+<a data-click="go" href="#top" aria-label="Classic SMP" style="display: flex; align-items: center"><img src="a/e3e8843968.png" alt="Classic SMP" style="height: 44px; width: auto"></a>
+<nav class="glass tabs" aria-label="Разделы" data-mousemove="tabHover" data-mouseleave="tabLeave"><span class="ind" aria-hidden="true"></span>
+<a class="tab" data-click="go" href="#features">Фишки</a>
+<a class="tab" data-click="go" href="#new">Сезон</a>
+<a class="tab" data-click="go" href="#events">Ивенты</a>
+<a class="tab" data-click="go" href="#lore">Мир</a>
+<a class="tab" data-click="go" href="#services">Услуги</a>
+<a class="tab" data-click="go" href="#rules">Правила</a>
+<a class="tab" data-click="go" href="#join" aria-label="Как зайти"><span class="tl">Как зайти</span><span class="ts">Вход</span></a>
+</nav>
+</div></header>
+
+<section id="top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 72px 24px 110px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+
+<div class="fl" style="position: absolute; left: 6%; top: 120px; --r: -8deg; animation-delay: 0s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div style="perspective: 700px">
+<div class="cube" style="position: relative; width: 76px; height: 76px; animation-delay: 0s">
+<div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: translateZ(38px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateY(180deg) translateZ(38px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateY(90deg) translateZ(38px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateY(-90deg) translateZ(38px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateX(90deg) translateZ(38px); background: #5DBB3F; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateX(-90deg) translateZ(38px); background: #7A5232; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div>
+</div>
+</div>
+</div>
+
+<div class="fl" style="position: absolute; right: 7%; top: 90px; --r: 10deg; animation-delay: -2s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div style="perspective: 700px">
+<div class="cube" style="position: relative; width: 58px; height: 58px; animation-delay: -3.4s">
+<div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateY(180deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateY(90deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateY(-90deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateX(90deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateX(-90deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div>
+</div>
+</div>
+</div>
+
+<div class="fl" style="position: absolute; left: 12%; top: 520px; --r: 6deg; animation-delay: -4s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div style="perspective: 700px">
+<div class="cube" style="position: relative; width: 44px; height: 44px; animation-delay: -6.8s">
+<div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateY(180deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateY(90deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateY(-90deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateX(90deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateX(-90deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div>
+</div>
+</div>
+</div>
+
+<div class="fl" style="position: absolute; right: 12%; top: 470px; --r: -6deg; animation-delay: -6s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div style="perspective: 700px">
+<div class="cube" style="position: relative; width: 84px; height: 84px; animation-delay: -10.2s">
+<div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: translateZ(42px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateY(180deg) translateZ(42px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateY(90deg) translateZ(42px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateY(-90deg) translateZ(42px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateX(90deg) translateZ(42px); background: #5DBB3F; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateX(-90deg) translateZ(42px); background: #7A5232; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div>
+</div>
+</div>
+</div>
+
+<div class="fl" style="position: absolute; left: 44%; top: 30px; --r: 4deg; animation-delay: -3s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div style="perspective: 700px">
+<div class="cube" style="position: relative; width: 30px; height: 30px; animation-delay: -5.1s">
+<div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateY(180deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateY(90deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateY(-90deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateX(90deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateX(-90deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div>
+</div>
+</div>
+</div>
+
+<div class="pt" style="position: absolute; left: 0%; bottom: -20px; width: 3px; height: 3px; background: #0A6CFF; box-shadow: 0 0 10px #66D9FF; animation-duration: 7s; animation-delay: 0s"></div><div class="pt" style="position: absolute; left: 53%; bottom: -20px; width: 4px; height: 4px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 10s; animation-delay: -1.3s"></div><div class="pt" style="position: absolute; left: 6%; bottom: -20px; width: 5px; height: 5px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 13s; animation-delay: -2.6s"></div><div class="pt" style="position: absolute; left: 59%; bottom: -20px; width: 6px; height: 6px; background: #0A6CFF; box-shadow: 0 0 10px #66D9FF; animation-duration: 8s; animation-delay: -3.9000000000000004s"></div><div class="pt" style="position: absolute; left: 12%; bottom: -20px; width: 7px; height: 7px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 11s; animation-delay: -5.2s"></div><div class="pt" style="position: absolute; left: 65%; bottom: -20px; width: 8px; height: 8px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 14s; animation-delay: -6.5s"></div><div class="pt" style="position: absolute; left: 18%; bottom: -20px; width: 3px; height: 3px; background: #0A6CFF; box-shadow: 0 0 10px #66D9FF; animation-duration: 9s; animation-delay: -7.800000000000001s"></div><div class="pt" style="position: absolute; left: 71%; bottom: -20px; width: 4px; height: 4px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 12s; animation-delay: -9.1s"></div><div class="pt" style="position: absolute; left: 24%; bottom: -20px; width: 5px; height: 5px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 7s; animation-delay: -3.4000000000000004s"></div><div class="pt" style="position: absolute; left: 77%; bottom: -20px; width: 6px; height: 6px; background: #0A6CFF; box-shadow: 0 0 10px #66D9FF; animation-duration: 10s; animation-delay: -1.700000000000001s"></div><div class="pt" style="position: absolute; left: 30%; bottom: -20px; width: 7px; height: 7px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 13s; animation-delay: 0s"></div><div class="pt" style="position: absolute; left: 83%; bottom: -20px; width: 8px; height: 8px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 8s; animation-delay: -6.300000000000001s"></div><div class="pt" style="position: absolute; left: 36%; bottom: -20px; width: 3px; height: 3px; background: #0A6CFF; box-shadow: 0 0 10px #66D9FF; animation-duration: 11s; animation-delay: -4.600000000000001s"></div><div class="pt" style="position: absolute; left: 89%; bottom: -20px; width: 4px; height: 4px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 14s; animation-delay: -2.900000000000002s"></div><div class="pt" style="position: absolute; left: 42%; bottom: -20px; width: 5px; height: 5px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 9s; animation-delay: -0.1999999999999993s"></div><div class="pt" style="position: absolute; left: 95%; bottom: -20px; width: 6px; height: 6px; background: #0A6CFF; box-shadow: 0 0 10px #66D9FF; animation-duration: 12s; animation-delay: -7.5s"></div><div class="pt" style="position: absolute; left: 48%; bottom: -20px; width: 7px; height: 7px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 7s; animation-delay: -6.800000000000001s"></div><div class="pt" style="position: absolute; left: 1%; bottom: -20px; width: 8px; height: 8px; background: #9BE6FF; box-shadow: 0 0 10px #66D9FF; animation-duration: 10s; animation-delay: -2.1000000000000014s"></div>
+</div>
+<div class="glass up" style="display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(102,217,255,0.25); font-size: 14px; color: #C9DAEE">
+<span class="bk" style="width: 8px; height: 8px; background: #4DFF9A; box-shadow: 0 0 12px #4DFF9A"></span>Java 1.21.11 · новый сезон идёт
+</div>
+<img class="up" src="a/e3e8843968.png" alt="Classic SMP" style="width: 100%; max-width: 640px; height: auto; filter: drop-shadow(0 30px 60px rgba(10,108,255,0.45)); animation-delay: 0.12s">
+<p class="up" style="margin: 0; max-width: 680px; font-size: clamp(17px, 2vw, 21px); line-height: 1.55; color: #B9CCE3; animation-delay: 0.24s">Ванильное выживание с системой <span class="sh" style="font-weight: 600">Силы</span> как на Strength SMP и легендарками из данжей. Проходи испытания, рейди соседей и забирай Силу врагов.</p>
+<div class="up" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; animation-delay: 0.36s">
+<button class="btn gl" data-click="copy" type="button" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; border-radius: 16px; border: 0; cursor: pointer; background: linear-gradient(135deg, #66D9FF, #0A6CFF); color: #04101F; font-family: 'MC', monospace; font-size: 22px; font-weight: 600">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>classicsmp.fun
+</button>
+</div>
+<p class="up" style="margin: 0; font-size: 14px; color: #8EA5C2; animation-delay: 0.48s">Нажми на айпи, чтобы скопировать</p>
+</section>
+
+<div class="glass" style="border-top: 1px solid rgba(102,217,255,0.14); border-bottom: 1px solid rgba(102,217,255,0.14); overflow: hidden; padding: 18px 0">
+<div class="mq" style="display: flex; width: max-content; gap: 44px; font-family: 'MC', monospace; font-size: 22px; letter-spacing: 1px; color: #9FC6EA; white-space: nowrap">
+<span style="display: inline-flex; align-items: center; gap: 44px">ВАНИЛЬНОЕ ВЫЖИВАНИЕ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">СИСТЕМА СИЛЫ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ДАНЖ НА ЛЕГУ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">МОНАРХ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">НЕБЕСНЫЙ ЛУЧ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ЧЕСТНОЕ ПВП<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ГОЛОСОВОЙ ЧАТ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ГРИФ РАЗРЕШЁН<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ГОНКА ПЕРВЫХ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">АНТИЧИТ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ВАНИЛЬНОЕ ВЫЖИВАНИЕ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">СИСТЕМА СИЛЫ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ДАНЖ НА ЛЕГУ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">МОНАРХ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">НЕБЕСНЫЙ ЛУЧ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ЧЕСТНОЕ ПВП<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ГОЛОСОВОЙ ЧАТ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ГРИФ РАЗРЕШЁН<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">ГОНКА ПЕРВЫХ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span><span style="display: inline-flex; align-items: center; gap: 44px">АНТИЧИТ<span style="width: 8px; height: 8px; background: #66D9FF; transform: rotate(45deg)"></span></span>
+</div>
+</div>
+
+<section id="features" style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 40px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; max-width: 720px">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #66D9FF">ПОЧЕМУ МЫ</span>
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(36px, 5vw, 60px); line-height: 1.05">Классика, которую <span class="sh">не испортили</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px">
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4M20 7v10l-8 4M12 11v10"></path></svg>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 25px">Почти ваниль</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Только плагины, которые не ломают классическую игру. Копаешь, строишь, торгуешь, как и должно быть.</p>
+</div>
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 25px">Голосовой чат</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Слышишь тех, кто рядом. Договориться о трейде, устроить засаду или поорать в пвп.</p>
+</div>
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4"></path></svg>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 25px">Читерам не рады</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Античит и свой детектор X-Ray. Подозрительных игроков персонал видит сразу.</p>
+</div>
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6l9-9zM12 6l6 6"></path></svg>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 25px">Гриф разрешён</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Базы можно рейдить и грифить. Прячь ресурсы получше, строй ловушки и защищай своё.</p>
+</div>
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14v13H5V8zM3 4h18v4H3V4zM10 12h4"></path></svg>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 25px">Равный старт</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Новый сезон все начали с пустыми руками. Стартовых и донатных китов на сервере больше нет.</p>
+</div>
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"></path></svg>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 25px">Удобно играть</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Ночь пропускает один игрок, есть локальный и глобальный чат. Правила в /rules, крафты в /crafts, ивенты в /schedule.</p>
+</div>
+
+</div>
+</section>
+
+<section id="new" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px 20px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 760px">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #66D9FF">НОВЫЙ СЕЗОН</span>
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Сила, данжи и <span class="sh">легендарки</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B3C6DD">Свежий мир после вайпа, больше 25 легендарок, каждая в одном экземпляре, и честное ПвП без дешёвых комбо.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
+<div class="card rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(255,70,90,0.35); padding: 30px; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(circle at 85% 0%, rgba(255,30,60,0.28), transparent 55%), linear-gradient(160deg, rgba(40,6,12,0.85), rgba(12,4,8,0.9))">
+<div aria-hidden="true" style="position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center">
+<div class="pr" style="position: absolute; inset: 18px; border-radius: 50%; border: 2px solid rgba(255,90,110,0.8)"></div>
+<div class="mn" style="width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 35%, #FF6A6A, #B00020 70%); color: #FFE5E8">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg>
+</div>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 28px; color: #FFD6DB">Система Силы</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E8C4CA">Каждое очко Силы даёт +1 к урону, максимум 5. Умер — твоя Сила выпала, убил — подбирай и становись сильнее. 9 классов оружия, у каждого своя пассивка и ульта на Shift+ПКМ.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto">
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,70,90,0.16); color: #FFC2CA">до 5 Силы</span>
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,70,90,0.16); color: #FFC2CA">9 классов оружия</span>
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,70,90,0.16); color: #FFC2CA">ульта на 5 Силе</span>
+</div>
+</div>
+<div class="card rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(255,190,70,0.35); padding: 30px; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(circle at 85% 0%, rgba(255,180,40,0.22), transparent 55%), linear-gradient(160deg, rgba(36,26,8,0.85), rgba(12,9,4,0.9))">
+<div aria-hidden="true" style="width: 96px; height: 96px; display: flex; align-items: center; justify-content: center">
+<svg class="tw" width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#FFD27A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"></path></svg>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 28px; color: #FFE7B3">Легендарки из данжей</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E6D6B0">Гиперион, Морозная Коса, Падение Рыцаря, Драконорез и другие. Пройди данж первым, получи право на крафт и собери ресурсы раньше соперника. Рецепты в /crafts, а у кого какая лега, видно в /lega.</p>
+<div aria-hidden="true" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+<img src="a/e8e1cad019.png" alt="" style="width: 228px; height: auto; image-rendering: pixelated; transform: rotate(-2deg)">
+<img src="a/8839b2ba6a.png" alt="" style="width: 262px; height: auto; image-rendering: pixelated; margin-left: 40px; transform: rotate(1.5deg)">
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto">
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">больше 25 оружий</span>
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">по одной на сервер</span>
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">свои способности</span>
+</div>
+</div>
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); padding: 30px; display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" style="position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center">
+<div class="pr" style="position: absolute; inset: 18px; border-radius: 50%; border: 2px solid rgba(102,217,255,0.8)"></div>
+<div class="pr" style="position: absolute; inset: 18px; border-radius: 50%; border: 2px solid rgba(102,217,255,0.8); animation-delay: 1.1s"></div>
+<div style="width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #66D9FF, #0A6CFF); color: #04101F">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4"></path></svg>
+</div>
+</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 28px">Честное ПвП</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B3C6DD">Кристаллы и якоря почти не бьют по игрокам, вагонетка с ТНТ не убивает сразу. Булава без чар, зелий силы и эндер-перлов нет, а в бою срабатывает только 1 тотем. Вышел или вылетел во время боя — погиб.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto">
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">булава без чар</span>
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">вышел из боя — погиб</span>
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">1 тотем за бой</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="events" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 760px">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #66D9FF">ИВЕНТЫ</span>
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Каждый день <span class="sh">есть за что драться</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B3C6DD">О каждом ивенте предупреждаем в чате заранее. Расписание всегда под рукой: команда /schedule.</p>
+</div>
+<div class="card rv" data-mousemove="glow" style="border-radius: 30px; border: 1px solid rgba(255,190,70,0.4); padding: clamp(24px, 4vw, 52px); display: flex; flex-wrap: wrap; gap: 36px; align-items: center; background: radial-gradient(circle at 80% 40%, rgba(255,170,30,0.26), transparent 55%), linear-gradient(160deg, rgba(40,26,6,0.88), rgba(12,9,4,0.92))">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #FFD27A">НОВЫЙ ИВЕНТ</span>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(38px, 5vw, 60px); line-height: 1; color: #FFE7B3">Монарх</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6D6B0">Случайный игрок получает корону, +7 к Силе, свечение и золотой ник. Снять корону нельзя. Убей Монарха, и всё это станет твоим.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">+7 к Силе</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">золотой ник</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">корона достаётся убийце</span></div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center"><img class="fl" src="a/b463884530.png" alt="Золотая корона Монарха с синими, красными и зелёными камнями" style="width: 100%; max-width: 420px; height: auto; filter: drop-shadow(0 24px 50px rgba(255,170,30,0.45))"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 18px">
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-3 4 3 4-3 4 3v12M4 21h16M10 21v-5a2 2 0 0 1 4 0v5"></path></svg></div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 28px">Данж на легу</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B3C6DD">В мире просыпается данж со своим испытанием и боссом. Победитель получает право скрафтить легендарку, но второй призёр может успеть раньше.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto"><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">25 данжей</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">каждая лега один раз</span></div>
+</div>
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M12 3l-3 5h6l-3-5zM5 19c2-2 4-3 7-3s5 1 7 3M3 21h18"></path></svg></div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 28px">Небесный Луч</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B3C6DD">Луч бьёт в землю и поднимает остров над облаками. Наверху начинается резня за дары Зевса, и внизу её видят все.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto"><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">остров в небе</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">тотем в награду</span></div>
+</div>
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path></svg></div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 28px">Гонка первых</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B3C6DD">Кто первым найдёт алмазы, скрафтит легендарку или дойдёт до 5 Силы, попадёт в историю сезона. Список открывает /firsts.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto"><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">один раз за вайп</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(102,217,255,0.12); color: #BDEEFF">объявляем на весь сервер</span></div>
+</div>
+</div>
+<div class="glass rv" style="margin-top: 18px; border-radius: 24px; border: 1px solid rgba(102,217,255,0.16); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 28px">Расписание недели</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<div style="padding: 16px; border-radius: 16px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14); display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'MC', monospace; font-size: 15px; color: #8EC9F0">Понедельник</div><div style="font-family: 'MC', monospace; font-size: 28px; color: #9BE6FF">20:30</div><div style="font-size: 15px; font-weight: 600; color: #E8F1FF">Небесный Луч</div><div style="font-size: 13px; color: #A9BDD6">Киев 19:30</div></div><div style="padding: 16px; border-radius: 16px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14); display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'MC', monospace; font-size: 15px; color: #8EC9F0">Вторник</div><div style="font-family: 'MC', monospace; font-size: 28px; color: #9BE6FF">19:30</div><div style="font-size: 15px; font-weight: 600; color: #E8F1FF">Данж на легу</div><div style="font-size: 13px; color: #A9BDD6">Киев 18:30</div></div><div style="padding: 16px; border-radius: 16px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14); display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'MC', monospace; font-size: 15px; color: #8EC9F0">Среда</div><div style="font-family: 'MC', monospace; font-size: 28px; color: #9BE6FF">20:30</div><div style="font-size: 15px; font-weight: 600; color: #E8F1FF">Небесный Луч</div><div style="font-size: 13px; color: #A9BDD6">Киев 19:30</div></div><div style="padding: 16px; border-radius: 16px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14); display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'MC', monospace; font-size: 15px; color: #8EC9F0">Четверг</div><div style="font-family: 'MC', monospace; font-size: 28px; color: #9BE6FF">19:30</div><div style="font-size: 15px; font-weight: 600; color: #E8F1FF">Данж на легу</div><div style="font-size: 13px; color: #A9BDD6">Киев 18:30</div></div><div style="padding: 16px; border-radius: 16px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14); display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'MC', monospace; font-size: 15px; color: #8EC9F0">Пятница</div><div style="font-family: 'MC', monospace; font-size: 28px; color: #9BE6FF">20:30</div><div style="font-size: 15px; font-weight: 600; color: #E8F1FF">Небесный Луч</div><div style="font-size: 13px; color: #A9BDD6">Киев 19:30</div></div><div style="padding: 16px; border-radius: 16px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14); display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'MC', monospace; font-size: 15px; color: #8EC9F0">Суббота</div><div style="font-family: 'MC', monospace; font-size: 28px; color: #9BE6FF">18:00</div><div style="font-size: 15px; font-weight: 600; color: #E8F1FF">Данж на легу</div><div style="font-size: 13px; color: #A9BDD6">Киев 17:00</div></div><div style="padding: 16px; border-radius: 16px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14); display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'MC', monospace; font-size: 15px; color: #8EC9F0">Воскресенье</div><div style="font-family: 'MC', monospace; font-size: 28px; color: #9BE6FF">18:00</div><div style="font-size: 15px; font-weight: 600; color: #E8F1FF">Небесный Луч</div><div style="font-size: 13px; color: #A9BDD6">Киев 17:00</div></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #A9BDD6">Крупно указано время по Москве.</p>
+</div>
+</section>
+
+<section id="lore" style="max-width: 1240px; margin: 0 auto; padding: 60px 24px 100px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 760px">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #66D9FF">МИР</span>
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Миры открываются <span class="sh">по очереди</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B3C6DD">Сезон начался с обычного мира, чтобы все стартовали наравне. Ад и Край открываются позже, для всех сразу.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="card sky rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); min-height: 220px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
+<span style="font-family: 'MC', monospace; font-size: 14px; letter-spacing: 3px; color: #BDEEFF">ВЕРХНИЙ СЛОЙ</span>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 34px">Небеса</h3>
+<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: #D2E2F2">Сюда поднимает Небесный Луч: остров над облаками, сад и храм с дарами Зевса.</p>
+</div>
+<div class="card land rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); min-height: 220px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
+<span style="font-family: 'MC', monospace; font-size: 14px; letter-spacing: 3px; color: #BDEEFF">ТЫ ЗДЕСЬ</span>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 34px">Срединный мир</h3>
+<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: #D2E2F2">Земля смертных. Здесь строят базы, рейдят соседей, проходят данжи и пишут свою историю.</p>
+</div>
+<div class="card neth rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(255,120,60,0.3); min-height: 200px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
+<span style="font-family: 'MC', monospace; font-size: 14px; letter-spacing: 3px; color: #FFC2A6">25 ДЕКАБРЯ · 17:00 МСК</span>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 34px">Ад</h3>
+<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: #F2D6CC">Первые крепости, древние обломки и незерит. Успей зайти раньше остальных.</p>
+</div>
+<div class="card undr rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(190,120,255,0.4); min-height: 200px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
+<span style="font-family: 'MC', monospace; font-size: 14px; letter-spacing: 3px; color: #E3BEFF">31 ДЕКАБРЯ · 18:00 МСК</span>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 34px">Край</h3>
+<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.55; color: #E4D6F2">Дракон, города Края и элитры. Последний мир сезона откроется прямо под Новый год.</p>
+</div>
+</div>
+</section>
+
+<section id="services" style="max-width: 1240px; margin: 0 auto; padding: 60px 24px 60px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 760px">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #66D9FF">УСЛУГИ</span>
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Получил бан? <span class="sh">Вернись</span></h2>
+</div>
+<div class="card rv" data-mousemove="glow" style="border-radius: 30px; border: 1px solid rgba(102,217,255,0.32); padding: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; background: radial-gradient(circle at 12% 0%, rgba(10,108,255,0.38), transparent 55%), linear-gradient(160deg, rgba(10,24,52,0.9), rgba(6,10,20,0.92))">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(38px, 5vw, 58px); line-height: 1">Разбан</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B3C6DD">Снимем бан с аккаунта досрочно, и ты снова зайдёшь на сервер. Цена указана на FunPay.</p>
+<a class="btn gl buy" href="https://funpay.com/users/13070701/" style="position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 24px; box-sizing: border-box; border-radius: 18px; background: linear-gradient(135deg, #8BE4FF 0%, #66D9FF 30%, #2F8BFF 100%); color: #04101F; text-decoration: none; font-family: 'MC', monospace; font-weight: 600; font-size: 24px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="position: relative; flex: none"><path d="M7 11V7a5 5 0 0 1 9.6-2M5 11h14v10H5V11zM12 15v2"></path></svg><span style="position: relative">Купить разбан</span><svg aria-hidden="true" class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="position: relative; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<span style="font-size: 14px; text-align: center; color: #A9BDD6">Оплата через FunPay</span>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14)"><span class="sh" style="font-family: 'MC', monospace; font-weight: 700; font-size: 40px; line-height: 1">1</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 600; color: #E8F1FF">Оплати на FunPay</span><span style="font-size: 15px; line-height: 1.5; color: #A9BDD6">Нажми «Купить разбан» и открой услугу в нашем профиле</span></div></div>
+<div style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14)"><span class="sh" style="font-family: 'MC', monospace; font-weight: 700; font-size: 40px; line-height: 1">2</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 600; color: #E8F1FF">Напиши свой ник</span><span style="font-size: 15px; line-height: 1.5; color: #A9BDD6">Укажи в заказе ник, под которым играл</span></div></div>
+<div style="display: flex; gap: 18px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: rgba(102,217,255,0.07); border: 1px solid rgba(102,217,255,0.14)"><span class="sh" style="font-family: 'MC', monospace; font-weight: 700; font-size: 40px; line-height: 1">3</span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 600; color: #E8F1FF">Заходи на сервер</span><span style="font-size: 15px; line-height: 1.5; color: #A9BDD6">Мы снимем бан и ответим в заказе</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="rules" style="max-width: 1240px; margin: 0 auto; padding: 60px 24px 60px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 760px">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #66D9FF">ПРАВИЛА</span>
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Правила <span class="sh">SMP сервера</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B3C6DD">Короткие и одинаковые для всех. На сервере они открываются командой /rules.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px">
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">01</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Читы и клиенты с преимуществом</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещены любые читы и сторонние клиенты с преимуществом: KillAura, AimAssist, TriggerBot, X-Ray, Freecam, Fly, AutoTotem и т.д.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 3 дня + изъятие или сжигание всех ресурсов, полученных с ПО</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан навсегда</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">02</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Макросы и автокликеры</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещены макросы, автокликеры и бинды, которые делают действия за тебя: автоклик, автоеда, автототем и т.д.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 3 дня</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан 7 дней</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">03</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Баги и дюпы</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещено использовать баги и дюпы. Дюп нитей не считается. Нашёл баг — сообщи админу.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 1 день + изъятие</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан 3 дня</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">04</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Таргет</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещено намеренно и без уважительной причины (по типу мести за рейд базы или убийства вас в сетке) таргетить одного игрока весь вайп.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 1 день</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан 3 дня</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">05</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">DangerLog</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещён выход с сервера при угрозе от другого игрока, чтобы избежать смерти или потери вещей: во время PvP, погони за тобой, рейда твоей базы. Выход при опасности не от игроков (мобы, падение, лава, мало ХП) не считается. Вылет или краш считается, если нет доказательств: скрина или видео.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 1 день + изъятие или сжигание вещей, которые ты спас выходом</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан 3 дня + изъятие или сжигание таких вещей</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">06</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Фарм Силы</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещено фармить Силу: на твинках, договорных убийствах и т.д.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 1 день + сброс Силы</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан 3 дня</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">07</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Чужие аккаунты</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещено заходить на чужие аккаунты и передавать свой.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 7 дней + возврат вещей</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан навсегда</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">08</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Спам и флуд</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Без спама и флуда в чате.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,190,70,0.12); border: 1px solid rgba(255,190,70,0.32); color: #FFE0A0"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Мут 30 минут</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Мут 60 минут</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">09</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Вражда и оскорбления</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Можно общаться с кем хочешь, но без вражды и ненависти, особенно по нации и религии. Без оскорблений родных и администрации.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,190,70,0.12); border: 1px solid rgba(255,190,70,0.32); color: #FFE0A0"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Мут 60 минут</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Мут 3 часа</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">10</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Реклама</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещена реклама других серверов, Discord-каналов, сайтов и соцсетей: в чате, в личных сообщениях, в нике, на табличках и в книгах. Рофлы по типу мусордропа и простое упоминание других проектов не считаются, только намеренная реклама.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 1 день</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан 3 дня</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">11</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Обход наказания</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещено обходить наказание с другого аккаунта (твинка).</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан всех аккаунтов на 7 дней</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан навсегда</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">12</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Обман администрации</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Запрещено обманывать администрацию и выдавать себя за неё.</p>
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; margin-top: auto; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4; background: rgba(255,90,110,0.12); border: 1px solid rgba(255,90,110,0.32); color: #FFC2CA"><span style="opacity: 0.8">Первый раз</span><span style="font-weight: 600">Бан 3 дня</span><span style="opacity: 0.8">Повторно</span><span style="font-weight: 600">Бан навсегда</span></div>
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">13</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Права администрации</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Админ не имеет права банить, мутить или кикать без причины и сам нарушать правила.</p>
+
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">14</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Бан навсегда</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Выдаётся только за повторное нарушение и только по правилам 1, 7, 11 и 12. За остальное — муты и временные баны.</p>
+
+</div>
+
+<div class="card glass" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.16); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'MC', monospace; font-weight: 600; font-size: 26px; color: #BDEEFF; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.28)); border: 1px solid rgba(102,217,255,0.32)">15</span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 23px; line-height: 1.1">Незнание правил</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3C6DD">Не освобождает от ответственности. Заходя на сервер, ты соглашаешься с правилами.</p>
+
+</div>
+
+</div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; margin: 84px 0 36px; max-width: 760px">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #FF8FA0">НЕЛЬЗЯ СТАВИТЬ</span>
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.05">Запрещённые моды</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B3C6DD">Список неполный и может дополняться.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px">
+
+<div class="card rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(255,90,110,0.3); padding: 28px; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(circle at 92% 0%, rgba(255,40,70,0.2), transparent 55%), linear-gradient(160deg, rgba(30,8,18,0.85), rgba(10,6,14,0.92))">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #FFC2CA; background: rgba(255,90,110,0.16); border: 1px solid rgba(255,90,110,0.36)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 9l6 6M15 9l-6 6"></path></svg></span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 27px; line-height: 1.1; color: #FFE1E6">Чит-клиенты</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #E3C6CD">Любые чит-клиенты и их модули.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Meteor</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">LiquidBounce</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">DoomsDay</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Vec.dll</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Vape</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Drip</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Augustus</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Wexside</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Delta client</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Nursultan client</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Astolfo client</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Catlavan</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Impact</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">ExLoader</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">и т.д.</span></div>
+</div>
+
+<div class="card rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(255,90,110,0.3); padding: 28px; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(circle at 92% 0%, rgba(255,40,70,0.2), transparent 55%), linear-gradient(160deg, rgba(30,8,18,0.85), rgba(10,6,14,0.92))">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #FFC2CA; background: rgba(255,90,110,0.16); border: 1px solid rgba(255,90,110,0.36)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3M4 7l3 3M20 17l-3-3"></path></svg></span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 27px; line-height: 1.1; color: #FFE1E6">Авто-предметы</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #E3C6CD">Любые моды, которые сами заменяют или ставят предметы в слот или на блок (карты, тотемы и другие), и моды, которые быстро забирают вещи из хранилищ.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Duch Cart Fix</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Duch Essential</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">AutoSwitch</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">QuickSlot</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">QuickSwap</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">TotemSwap</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">ChestStealer</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">ItemScroller</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Inventory Profiles Next (с авто-сортировкой и переносом)</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">LightweightInventorySorting</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">JSMacros</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">AutoHotkey</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">любые скрипты и макросы</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">любые аналоги</span></div>
+</div>
+
+<div class="card rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(255,90,110,0.3); padding: 28px; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(circle at 92% 0%, rgba(255,40,70,0.2), transparent 55%), linear-gradient(160deg, rgba(30,8,18,0.85), rgba(10,6,14,0.92))">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #FFC2CA; background: rgba(255,90,110,0.16); border: 1px solid rgba(255,90,110,0.36)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4"></path></svg></span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 27px; line-height: 1.1; color: #FFE1E6">Авто-ПвП</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #E3C6CD">Любые моды, которые сами ставят рельсы и карты, стреляют из арбалета и лука или влияют на траекторию, а также макросы и бинды для ПвП.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">MGI's Auto-Cart PvP</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">AutoCart</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">TNTCartAlert</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">CartCore Lite</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Auto X-Bow Cart</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Auto TNT Cart</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Bow Boost</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Bow Boostin</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">и т.д.</span></div>
+</div>
+
+<div class="card rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(255,90,110,0.3); padding: 28px; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(circle at 92% 0%, rgba(255,40,70,0.2), transparent 55%), linear-gradient(160deg, rgba(30,8,18,0.85), rgba(10,6,14,0.92))">
+<div style="display: flex; align-items: center; gap: 14px"><span style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #FFC2CA; background: rgba(255,90,110,0.16); border: 1px solid rgba(255,90,110,0.36)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg></span><h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 27px; line-height: 1.1; color: #FFE1E6">Поиск чужих баз</h3></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #E3C6CD">Любые моды, которые помогают находить чужие базы.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">Freecam</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">любые миникарты</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">любой ESP</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">ChestESP</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">StorageESP</span><span style="padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; background: rgba(255,90,110,0.13); border: 1px solid rgba(255,90,110,0.22); color: #FFD3DA">X-Ray</span></div>
+</div>
+
+</div>
+<div class="rv" style="margin-top: 16px; padding: 22px 26px; border-radius: 20px; border: 1px solid rgba(77,255,154,0.32); background: rgba(20,80,52,0.32); display: flex; align-items: center; gap: 16px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7DFFB5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #D3F7E2"><strong>Разрешены миникарты:</strong> мапа в Лунар клиенте и Xaeros Minimap.</p></div>
+</section>
+
+<section id="join" style="max-width: 1240px; margin: 0 auto; padding: 60px 24px 120px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; align-items: center; text-align: center">
+<span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #66D9FF">КАК ЗАЙТИ</span>
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Три шага до <span class="sh">сервера</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<div class="sh" style="font-family: 'MC', monospace; font-weight: 700; font-size: 64px; line-height: 1">01</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 24px">Открой Minecraft</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Запусти Java Edition версии 1.21.11.</p>
+</div>
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<div class="sh" style="font-family: 'MC', monospace; font-weight: 700; font-size: 64px; line-height: 1">02</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 24px">Добавь сервер</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Сетевая игра → Добавить сервер → classicsmp.fun</p>
+</div>
+
+<div class="card glass rv" data-mousemove="glow" style="border-radius: 22px; border: 1px solid rgba(102,217,255,0.14); padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<div class="sh" style="font-family: 'MC', monospace; font-weight: 700; font-size: 64px; line-height: 1">03</div>
+<h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 24px">Начни играть</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #A9BDD6">Прочитай /rules, загляни в /crafts и собирай первую Силу.</p>
+</div>
+
+</div>
+<div class="glass rv" style="margin-top: 56px; border-radius: 30px; border: 1px solid rgba(102,217,255,0.2); padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(30px, 4vw, 48px)">Ждём тебя на сервере</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
+<button class="btn gl" data-click="copy" type="button" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; border-radius: 16px; border: 0; cursor: pointer; background: linear-gradient(135deg, #66D9FF, #0A6CFF); color: #04101F; font-family: 'MC', monospace; font-size: 22px; font-weight: 600"><span data-ip>classicsmp.fun</span></button>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(102,217,255,0.12); padding: 32px 24px 40px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<img src="a/e3e8843968.png" alt="Classic SMP" style="height: 36px; width: auto">
+<p style="margin: 0; font-size: 14px; color: #8EA5C2">Classic SMP · classicsmp.fun · Не связан с Mojang и Microsoft</p>
+</div>
+</footer>
+
+</div>
+</div>
+
+<script>
+class DCLogic{constructor(p){this.props=p}setState(o){Object.assign(this.state,o);const l=this.renderVals().ipLabel;document.querySelectorAll("[data-ip]").forEach(e=>e.textContent=l)}}
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { copied: false }; }
+  slide(nav, tab) {
+    const ind = nav && nav.querySelector('.ind');
+    if (!ind) return;
+    if (!tab) { ind.style.opacity = '0'; return; }
+    if (ind.style.opacity !== '1') { ind.style.transition = 'opacity .4s'; }
+    ind.style.width = tab.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + (tab.offsetLeft) + 'px)';
+    ind.offsetWidth;
+    ind.style.transition = '';
+    ind.style.opacity = '1';
+  }
+  renderVals() {
+    const S = 'position: absolute; left: 0; top: 0; backface-visibility: hidden; ';
+    const grass = 'background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)';
+    const dirt = 'background: #7A5232; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)';
+    const top = 'background: #5DBB3F; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2)';
+    const ore = 'background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)';
+    const gold = 'background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)';
+    const cube = (s, kind) => {
+      const h = s / 2;
+      const side = kind === 'grass' ? grass : kind === 'ore' ? ore : gold;
+      const tp = kind === 'grass' ? top : side, bt = kind === 'grass' ? dirt : side;
+      const f = (t, bg) => S + 'width: ' + s + 'px; height: ' + s + 'px; transform: ' + t + '; ' + bg;
+      return { box: 'position: relative; width: ' + s + 'px; height: ' + s + 'px', faces: [
+        f('translateZ(' + h + 'px)', side), f('rotateY(180deg) translateZ(' + h + 'px)', side),
+        f('rotateY(90deg) translateZ(' + h + 'px)', side), f('rotateY(-90deg) translateZ(' + h + 'px)', side),
+        f('rotateX(90deg) translateZ(' + h + 'px)', tp), f('rotateX(-90deg) translateZ(' + h + 'px)', bt)] };
+    };
+    const place = [
+      ['left: 6%; top: 120px; --r: -8deg', 76, 'grass', 0], ['right: 7%; top: 90px; --r: 10deg', 58, 'ore', -2],
+      ['left: 12%; top: 520px; --r: 6deg', 44, 'gold', -4], ['right: 12%; top: 470px; --r: -6deg', 84, 'grass', -6],
+      ['left: 44%; top: 30px; --r: 4deg', 30, 'ore', -3]];
+    const cubes = place.map(([pos, s, k, d]) => {
+      const c = cube(s, k);
+      return { wrap: 'position: absolute; ' + pos + '; animation-delay: ' + d + 's; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))', box: c.box + '; animation-delay: ' + d * 1.7 + 's', faces: c.faces };
+    });
+    const dots = [];
+    for (let i = 0; i < 18; i++) {
+      const x = (i * 53) % 100, sz = 3 + (i * 7) % 6, dur = 7 + (i * 3) % 8, del = -((i * 1.3) % dur);
+      dots.push('position: absolute; left: ' + x + '%; bottom: -20px; width: ' + sz + 'px; height: ' + sz + 'px; background: ' + (i % 3 ? '#9BE6FF' : '#0A6CFF') + '; box-shadow: 0 0 10px #66D9FF; animation-duration: ' + dur + 's; animation-delay: ' + del + 's');
+    }
+    const t = ['ВАНИЛЬНОЕ ВЫЖИВАНИЕ', 'СИСТЕМА СИЛЫ', 'ДАНЖ НА ЛЕГУ', 'МОНАРХ', 'НЕБЕСНЫЙ ЛУЧ', 'ЧЕСТНОЕ ПВП', 'ГОЛОСОВОЙ ЧАТ', 'ГРИФ РАЗРЕШЁН', 'ГОНКА ПЕРВЫХ', 'АНТИЧИТ'];
+    return {
+      cubes, dots, ticker: t.concat(t),
+      ipLabel: this.state.copied ? 'Скопировано!' : 'classicsmp.fun',
+      copy: () => {
+        try { navigator.clipboard.writeText('classicsmp.fun'); } catch (e) {}
+        this.setState({ copied: true });
+        clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ copied: false }), 1800);
+      },
+      go: (e) => {
+        const a = e.currentTarget, id = a.getAttribute('href').slice(1), root = a.getRootNode();
+        const el = root.getElementById ? root.getElementById(id) : document.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        const doc = el.ownerDocument, win = doc.defaultView;
+        let box = el.parentElement;
+        while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(win.getComputedStyle(box).overflowY))) box = box.parentElement;
+        box = box || doc.scrollingElement;
+        const view = box === doc.scrollingElement ? 0 : box.getBoundingClientRect().top;
+        const from = box.scrollTop, max = box.scrollHeight - box.clientHeight;
+        const to = id === 'top' ? 0 : Math.max(0, Math.min(max, from + el.getBoundingClientRect().top - view));
+        if (this.stopGo) this.stopGo();
+        root.querySelectorAll('.tab').forEach((t) => t.removeAttribute('data-on'));
+        if (a.classList.contains('tab')) { a.setAttribute('data-on', ''); this.slide(a.parentElement, a); }
+        else this.slide(root.querySelector('.tabs'), null);
+        if (win.matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTop = to; return; }
+        const dist = Math.abs(to - from), time = Math.min(2200, 900 + dist * 0.22), old = box.style.scrollBehavior;
+        box.style.scrollBehavior = 'auto';
+        let raf = 0, start = 0;
+        const stop = () => { win.cancelAnimationFrame(raf); box.style.scrollBehavior = old; ['wheel', 'touchstart', 'keydown'].forEach((n) => win.removeEventListener(n, stop)); this.stopGo = null; };
+        this.stopGo = stop;
+        ['wheel', 'touchstart', 'keydown'].forEach((n) => win.addEventListener(n, stop, { passive: true }));
+        const step = (now) => {
+          if (!start) start = now;
+          const k = Math.min(1, (now - start) / time), q = k * k * k * (k * (k * 6 - 15) + 10);
+          box.scrollTop = from + (to - from) * q;
+          if (k < 1) raf = win.requestAnimationFrame(step); else stop();
+        };
+        raf = win.requestAnimationFrame(step);
+      },
+      tabHover: (e) => { const t = e.target.closest && e.target.closest('.tab'); if (t && this.hov !== t) { this.hov = t; this.slide(e.currentTarget, t); } },
+      tabLeave: (e) => { this.hov = null; this.slide(e.currentTarget, e.currentTarget.querySelector('.tab[data-on]')); },
+      move: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); },
+      glow: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--cx', (e.clientX - r.left) + 'px'); el.style.setProperty('--cy', (e.clientY - r.top) + 'px'); },
+      features: [
+        { title: 'Почти ваниль', text: 'Только плагины, которые не ломают классическую игру. Копаешь, строишь, торгуешь, как и должно быть.', icon: 'M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4M20 7v10l-8 4M12 11v10' },
+        { title: 'Голосовой чат', text: 'Слышишь тех, кто рядом. Договориться о трейде, устроить засаду или поорать в пвп.', icon: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' },
+        { title: 'Читерам не рады', text: 'Античит и свой детектор X-Ray. Подозрительных игроков персонал видит сразу.', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4' },
+        { title: 'Гриф разрешён', text: 'Базы можно рейдить и грифить. Прячь ресурсы получше, строй ловушки и защищай своё.', icon: 'M14 4l6 6-9 9H5v-6l9-9zM12 6l6 6' },
+        { title: 'Равный старт', text: 'Новый сезон все начали с пустыми руками. Стартовых и донатных китов на сервере больше нет.', icon: 'M5 8h14v13H5V8zM3 4h18v4H3V4zM10 12h4' },
+        { title: 'Удобно играть', text: 'Ночь пропускает один игрок, есть локальный и глобальный чат. Правила в /rules, крафты в /crafts, ивенты в /schedule.', icon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' }
+      ],
+      week: [
+        { day: 'Понедельник', time: '20:30', name: 'Небесный Луч', kyiv: 'Киев 19:30' },
+        { day: 'Вторник', time: '19:30', name: 'Данж на легу', kyiv: 'Киев 18:30' },
+        { day: 'Среда', time: '20:30', name: 'Небесный Луч', kyiv: 'Киев 19:30' },
+        { day: 'Четверг', time: '19:30', name: 'Данж на легу', kyiv: 'Киев 18:30' },
+        { day: 'Пятница', time: '20:30', name: 'Небесный Луч', kyiv: 'Киев 19:30' },
+        { day: 'Суббота', time: '18:00', name: 'Данж на легу', kyiv: 'Киев 17:00' },
+        { day: 'Воскресенье', time: '18:00', name: 'Небесный Луч', kyiv: 'Киев 17:00' }
+      ],
+      steps: [
+        { n: '01', title: 'Открой Minecraft', text: 'Запусти Java Edition версии 1.21.11.' },
+        { n: '02', title: 'Добавь сервер', text: 'Сетевая игра → Добавить сервер → classicsmp.fun' },
+        { n: '03', title: 'Начни играть', text: 'Прочитай /rules, загляни в /crafts и собирай первую Силу.' }
+      ]
+    };
+  }
+}
+
+const app=new Component({}),V=app.renderVals();for(const n of ['click','mousemove','mouseleave'])document.querySelectorAll('[data-'+n+']').forEach(e=>e.addEventListener(n,V[e.getAttribute('data-'+n)]));
+</script>
+</body>
+</html>
