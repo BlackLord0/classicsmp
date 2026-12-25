@@ -18,20 +18,20 @@ body{margin:0;background:#05080F}a{color:#66D9FF}a:hover{color:#BDEEFF}
 @keyframes sp{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
 @keyframes ri{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-520px);opacity:0}}
 @keyframes mq{to{transform:translateX(-50%)}}@keyframes sh{to{background-position:200% 0}}@keyframes bk{50%{opacity:.25}}@keyframes bm{0%,100%{opacity:.3}50%{opacity:.9}}
-@keyframes up{from{opacity:0;transform:translateY(34px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @keyframes gl{0%,100%{box-shadow:0 0 0 1px rgba(102,217,255,.35),0 10px 40px rgba(10,108,255,.25)}50%{box-shadow:0 0 0 1px rgba(102,217,255,.8),0 10px 70px rgba(10,108,255,.6)}}
 @keyframes dr{0%{transform:translateY(-300px) rotate(-8deg);opacity:0}50%{transform:translateY(0) rotate(0);opacity:1}58%{transform:translateY(-18px)}66%,90%{transform:translateY(0)}100%{transform:translateY(0);opacity:0}}
 @keyframes rg{0%,48%{transform:scale(.3);opacity:0}52%{opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}
-@keyframes orb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(140px,-90px) scale(1.18)}100%{transform:translate(-90px,70px) scale(.92)}}
-@keyframes st{to{background-position:640px 320px,320px 640px,-480px 240px}}
+@keyframes orb{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(140px,-90px,0)}100%{transform:translate3d(-90px,70px,0)}}
+@keyframes st{to{transform:translate3d(320px,320px,0)}}
 .fl{animation:fl 8s ease-in-out infinite}.cube{transform-style:preserve-3d;animation:sp 16s linear infinite}.pt{animation:ri linear infinite}.mq{animation:mq 40s linear infinite}.bk{animation:bk 1.6s ease-in-out infinite}.bm{animation:bm 2.4s ease-in-out infinite}
-.up{animation:up 1.1s cubic-bezier(.16,.8,.24,1) both}.gl{animation:gl 3.2s ease-in-out infinite}.dr{animation:dr 5s cubic-bezier(.3,.7,.25,1) infinite}.rg{animation:rg 5s ease-out infinite}.orb{animation:orb 22s ease-in-out infinite alternate;filter:blur(90px)}
-.stars{background-image:radial-gradient(1.6px 1.6px at 20% 30%,#cfefff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 70% 80%,#8fd8ff 50%,transparent 51%),radial-gradient(1px 1px at 45% 60%,#fff 50%,transparent 51%);background-size:320px 320px,260px 260px,190px 190px;animation:st 120s linear infinite}
+.up{animation:up 1.1s cubic-bezier(.16,.8,.24,1) both}.gl{box-shadow:0 0 0 1px rgba(102,217,255,.55),0 10px 54px rgba(10,108,255,.42)}.dr{animation:dr 5s cubic-bezier(.3,.7,.25,1) infinite}.rg{animation:rg 5s ease-out infinite}.orb{animation:orb 22s ease-in-out infinite alternate;will-change:transform}
+.stars{background-image:radial-gradient(1.6px 1.6px at 20% 30%,#cfefff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 70% 80%,#8fd8ff 50%,transparent 51%),radial-gradient(1px 1px at 45% 60%,#fff 50%,transparent 51%);background-size:320px 320px,160px 160px,320px 160px;animation:st 90s linear infinite;will-change:transform;position:fixed!important;inset:-320px 0 0 -320px!important}
 .grid{background-image:linear-gradient(rgba(102,217,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(102,217,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%)}
 .sh{background:linear-gradient(90deg,#66D9FF,#0A6CFF 40%,#9BE6FF 60%,#66D9FF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
-.glass{background:rgba(12,20,36,.55);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
-.spot{background:radial-gradient(560px circle at var(--mx,50%) var(--my,300px),rgba(102,217,255,.12),transparent 60%)}
-.cur{left:var(--mx,50%);top:var(--my,300px);transition:left .9s cubic-bezier(.16,.8,.24,1),top .9s cubic-bezier(.16,.8,.24,1);filter:blur(40px)}
+.glass{background:rgba(12,20,36,.74)}
+.spot{left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:1120px;height:1120px;margin:-560px 0 0 -560px;background:radial-gradient(circle,rgba(102,217,255,.12),transparent 60%);transform:translate3d(50vw,300px,0);will-change:transform}
+.cur{left:0;top:0;transform:translate3d(50vw,300px,0);transition:transform .9s cubic-bezier(.16,.8,.24,1);will-change:transform}
 .card{position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.16,.8,.24,1),border-color .5s,box-shadow .5s}.card:hover{transform:translateY(-8px);border-color:rgba(102,217,255,.5)!important;box-shadow:0 24px 60px rgba(10,108,255,.22)}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),rgba(102,217,255,.18),transparent 65%)}.card:hover::before{opacity:1}
 .btn{transition:transform .35s cubic-bezier(.16,.8,.24,1),background .35s,box-shadow .35s}.btn:hover{transform:translateY(-3px) scale(1.02)}
@@ -50,11 +50,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .sky{background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.35) 55%,rgba(5,8,15,.05)),url(a/2497d3d7d4.jpg) center/cover;image-rendering:pixelated}.neth{background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.35) 55%,rgba(5,8,15,.05)),url(a/75c26de25a.jpg) center/cover;image-rendering:pixelated}
 .land{background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.35) 55%,rgba(5,8,15,.05)),url(a/af3fb0a945.jpg) center/cover;image-rendering:pixelated}.undr{background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.35) 55%,rgba(5,8,15,.05)),url(a/0a1fd36db5.png) center/cover;image-rendering:pixelated}
 @supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
-@keyframes pr{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}@keyframes mn{0%,100%{box-shadow:0 0 30px 6px rgba(255,40,60,.55),inset -10px -8px 0 rgba(0,0,0,.25)}50%{box-shadow:0 0 70px 18px rgba(255,40,60,.85),inset -10px -8px 0 rgba(0,0,0,.25)}}@keyframes tw{0%,100%{transform:rotate(-12deg) scale(1);filter:drop-shadow(0 0 8px rgba(255,200,80,.6))}50%{transform:rotate(12deg) scale(1.08);filter:drop-shadow(0 0 22px rgba(255,200,80,1))}}
-.pr{animation:pr 2.2s ease-out infinite}.mn{animation:mn 3.4s ease-in-out infinite}.tw{animation:tw 3s ease-in-out infinite}
+@keyframes pr{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}@keyframes tw{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.08)}}
+.pr{animation:pr 2.2s ease-out infinite}.mn{box-shadow:0 0 48px 12px rgba(255,40,60,.7),inset -10px -8px 0 rgba(0,0,0,.25)}.tw{animation:tw 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>[data-off] :is(.fl,.cube,.pt,.mq,.bk,.bm,.dr,.rg,.sh,.pr,.tw),[data-off] .buy::before,.orb[data-off]{animation-play-state:paused!important}</style></head>
 <body>
 
 <div data-mousemove="move" style="position: relative; overflow: hidden; min-height: 100vh; background: #05080F; color: #E8F1FF; font-family: 'Golos Text', system-ui, sans-serif">
@@ -90,7 +90,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 <section id="top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 72px 24px 110px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
 
-<div class="fl" style="position: absolute; left: 6%; top: 120px; --r: -8deg; animation-delay: 0s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div class="fl" style="position: absolute; left: 6%; top: 120px; --r: -8deg; animation-delay: 0s">
 <div style="perspective: 700px">
 <div class="cube" style="position: relative; width: 76px; height: 76px; animation-delay: 0s">
 <div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: translateZ(38px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateY(180deg) translateZ(38px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateY(90deg) translateZ(38px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateY(-90deg) translateZ(38px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateX(90deg) translateZ(38px); background: #5DBB3F; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 76px; height: 76px; transform: rotateX(-90deg) translateZ(38px); background: #7A5232; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div>
@@ -98,7 +98,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 </div>
 </div>
 
-<div class="fl" style="position: absolute; right: 7%; top: 90px; --r: 10deg; animation-delay: -2s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div class="fl" style="position: absolute; right: 7%; top: 90px; --r: 10deg; animation-delay: -2s">
 <div style="perspective: 700px">
 <div class="cube" style="position: relative; width: 58px; height: 58px; animation-delay: -3.4s">
 <div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateY(180deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateY(90deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateY(-90deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateX(90deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 58px; height: 58px; transform: rotateX(-90deg) translateZ(29px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div>
@@ -106,7 +106,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 </div>
 </div>
 
-<div class="fl" style="position: absolute; left: 12%; top: 520px; --r: 6deg; animation-delay: -4s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div class="fl" style="position: absolute; left: 12%; top: 520px; --r: 6deg; animation-delay: -4s">
 <div style="perspective: 700px">
 <div class="cube" style="position: relative; width: 44px; height: 44px; animation-delay: -6.8s">
 <div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateY(180deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateY(90deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateY(-90deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateX(90deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 44px; height: 44px; transform: rotateX(-90deg) translateZ(22px); background: linear-gradient(135deg, #FFE27A, #E0A82E); box-shadow: inset 0 0 0 3px rgba(120,70,0,0.35)"></div>
@@ -114,7 +114,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 </div>
 </div>
 
-<div class="fl" style="position: absolute; right: 12%; top: 470px; --r: -6deg; animation-delay: -6s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div class="fl" style="position: absolute; right: 12%; top: 470px; --r: -6deg; animation-delay: -6s">
 <div style="perspective: 700px">
 <div class="cube" style="position: relative; width: 84px; height: 84px; animation-delay: -10.2s">
 <div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: translateZ(42px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateY(180deg) translateZ(42px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateY(90deg) translateZ(42px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateY(-90deg) translateZ(42px); background: linear-gradient(#5DBB3F 0 24%, #4E9E33 24% 30%, #7A5232 30% 100%); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateX(90deg) translateZ(42px); background: #5DBB3F; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 84px; height: 84px; transform: rotateX(-90deg) translateZ(42px); background: #7A5232; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25)"></div>
@@ -122,7 +122,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 </div>
 </div>
 
-<div class="fl" style="position: absolute; left: 44%; top: 30px; --r: 4deg; animation-delay: -3s; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))">
+<div class="fl" style="position: absolute; left: 44%; top: 30px; --r: 4deg; animation-delay: -3s">
 <div style="perspective: 700px">
 <div class="cube" style="position: relative; width: 30px; height: 30px; animation-delay: -5.1s">
 <div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateY(180deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateY(90deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateY(-90deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateX(90deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div><div style="position: absolute; left: 0; top: 0; backface-visibility: hidden; width: 30px; height: 30px; transform: rotateX(-90deg) translateZ(15px); background: radial-gradient(circle at 30% 30%, #6FF2FF 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #6FF2FF 0 8%, transparent 9%), radial-gradient(circle at 40% 80%, #6FF2FF 0 7%, transparent 8%), #7C7F86; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3)"></div>
@@ -135,7 +135,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 <div class="glass up" style="display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(102,217,255,0.25); font-size: 14px; color: #C9DAEE">
 <span class="bk" style="width: 8px; height: 8px; background: #4DFF9A; box-shadow: 0 0 12px #4DFF9A"></span>Java 1.21.11 · новый сезон идёт
 </div>
-<img class="up" src="a/e3e8843968.png" alt="Classic SMP" style="width: 100%; max-width: 640px; height: auto; filter: drop-shadow(0 30px 60px rgba(10,108,255,0.45)); animation-delay: 0.12s">
+<img class="up" src="a/e3e8843968.png" alt="Classic SMP" style="width: 100%; max-width: 640px; height: auto; animation-delay: 0.12s">
 <p class="up" style="margin: 0; max-width: 680px; font-size: clamp(17px, 2vw, 21px); line-height: 1.55; color: #B9CCE3; animation-delay: 0.24s">Ванильное выживание с системой <span class="sh" style="font-weight: 600">Силы</span> как на Strength SMP и легендарками из данжей. Проходи испытания, рейди соседей и забирай Силу врагов.</p>
 <div class="up" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; animation-delay: 0.36s">
 <button class="btn gl" data-click="copy" type="button" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; border-radius: 16px; border: 0; cursor: pointer; background: linear-gradient(135deg, #66D9FF, #0A6CFF); color: #04101F; font-family: 'MC', monospace; font-size: 22px; font-weight: 600">
@@ -279,7 +279,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6D6B0">Случайный игрок получает корону, +7 к Силе, свечение и золотой ник. Снять корону нельзя. Убей Монарха, и всё это станет твоим.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">+7 к Силе</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">золотой ник</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">корона достаётся убийце</span></div>
 </div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center"><img class="fl" src="a/b463884530.png" alt="Золотая корона Монарха с синими, красными и зелёными камнями" style="width: 100%; max-width: 420px; height: auto; filter: drop-shadow(0 24px 50px rgba(255,170,30,0.45))"></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center"><img class="fl" src="a/b463884530.png" alt="Золотая корона Монарха с синими, красными и зелёными камнями" style="width: 100%; max-width: 420px; height: auto"></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 18px">
 <div class="card glass rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); padding: 30px; display: flex; flex-direction: column; gap: 14px">
@@ -590,7 +590,7 @@ class Component extends DCLogic {
       ['left: 44%; top: 30px; --r: 4deg', 30, 'ore', -3]];
     const cubes = place.map(([pos, s, k, d]) => {
       const c = cube(s, k);
-      return { wrap: 'position: absolute; ' + pos + '; animation-delay: ' + d + 's; filter: drop-shadow(0 20px 30px rgba(10,108,255,0.35))', box: c.box + '; animation-delay: ' + d * 1.7 + 's', faces: c.faces };
+      return { wrap: 'position: absolute; ' + pos + '; animation-delay: ' + d + 's', box: c.box + '; animation-delay: ' + d * 1.7 + 's', faces: c.faces };
     });
     const dots = [];
     for (let i = 0; i < 18; i++) {
@@ -639,7 +639,17 @@ class Component extends DCLogic {
       },
       tabHover: (e) => { const t = e.target.closest && e.target.closest('.tab'); if (t && this.hov !== t) { this.hov = t; this.slide(e.currentTarget, t); } },
       tabLeave: (e) => { this.hov = null; this.slide(e.currentTarget, e.currentTarget.querySelector('.tab[data-on]')); },
-      move: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); },
+      move: (e) => {
+        const el = e.currentTarget, x = e.clientX, y = e.clientY;
+        if (this.mv) { this.mv = [x, y]; return; }
+        this.mv = [x, y];
+        requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect(), t = 'translate3d(' + (this.mv[0] - r.left) + 'px,' + (this.mv[1] - r.top) + 'px,0)';
+          this.mv = null;
+          this.lt = this.lt || el.querySelectorAll('.spot,.cur');
+          this.lt.forEach((n) => { n.style.transform = t; });
+        });
+      },
       glow: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--cx', (e.clientX - r.left) + 'px'); el.style.setProperty('--cy', (e.clientY - r.top) + 'px'); },
       features: [
         { title: 'Почти ваниль', text: 'Только плагины, которые не ломают классическую игру. Копаешь, строишь, торгуешь, как и должно быть.', icon: 'M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4M20 7v10l-8 4M12 11v10' },
@@ -667,7 +677,7 @@ class Component extends DCLogic {
   }
 }
 
-const app=new Component({}),V=app.renderVals();for(const n of ['click','mousemove','mouseleave'])document.querySelectorAll('[data-'+n+']').forEach(e=>e.addEventListener(n,V[e.getAttribute('data-'+n)]));
+const app=new Component({}),V=app.renderVals();if('IntersectionObserver'in window){const io=new IntersectionObserver(l=>l.forEach(x=>x.target.toggleAttribute('data-off',!x.isIntersecting)),{rootMargin:'120px'});document.querySelectorAll('section,.orb').forEach(e=>io.observe(e))}for(const n of ['click','mousemove','mouseleave'])document.querySelectorAll('[data-'+n+']').forEach(e=>e.addEventListener(n,V[e.getAttribute('data-'+n)]));
 </script>
 </body>
 </html>
