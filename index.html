@@ -52,6 +52,39 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 @keyframes pr{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}@keyframes tw{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.08)}}
 .pr{animation:pr 2.2s ease-out infinite}.mn{box-shadow:0 0 48px 12px rgba(255,40,60,.7),inset -10px -8px 0 rgba(0,0,0,.25)}.tw{animation:tw 3s ease-in-out infinite}
+/* телефон */
+@media (max-width:640px){
+.hd{padding:12px 12px 0!important}
+.tabs{flex-wrap:wrap!important;gap:4px!important;padding:6px!important;border-radius:20px!important}
+.tab,.tab:hover{flex:1 1 22%!important;min-height:42px!important;padding:0 4px!important;font-size:clamp(13px,3.8vw,15px)!important;border-radius:14px!important}
+.tab[data-on]{background:linear-gradient(135deg,rgba(102,217,255,.3),rgba(10,108,255,.45))}.ind{display:none!important}
+section{padding:52px 16px 20px!important}section h2{font-size:clamp(26px,7.8vw,34px)!important;line-height:1.1!important}
+section>.rv:first-child{margin-bottom:24px!important;gap:10px!important}section>.rv p,.card p{font-size:15px!important;line-height:1.55!important}
+#top{padding:26px 16px 96px!important;gap:20px!important}#top>img{max-width:330px!important}#top>p.up:not(:last-child){font-size:16px!important}
+#top .btn,#join .btn{width:100%;justify-content:center;gap:10px!important;padding:0 12px!important;font-size:clamp(15px,4.7vw,21px)!important}
+#top>div.up:not(.glass),#join .glass>div{width:100%}
+#top>div>.fl{zoom:.55}#top>div>.fl:nth-child(1){left:3%!important;top:14px!important}#top>div>.fl:nth-child(2){right:4%!important;top:18px!important}
+#top>div>.fl:nth-child(3){left:12%!important;top:auto!important;bottom:44px!important}#top>div>.fl:nth-child(4){right:9%!important;top:auto!important;bottom:30px!important}#top>div>.fl:nth-child(5){display:none}
+.card{padding:20px!important;border-radius:20px!important}
+.card:has(>div:first-child>svg:only-child),#join .card{display:grid!important;grid-template-columns:auto 1fr;align-items:center;column-gap:14px!important;row-gap:12px!important}
+.card:has(>div:first-child>svg:only-child)>*:nth-child(n+3),#join .card>*:nth-child(n+3){grid-column:1/-1}
+.card:has(>div:first-child>svg:only-child)>div:first-child{width:46px!important;height:46px!important}#join .card>.sh{font-size:40px!important}
+.card h3{font-size:21px!important;line-height:1.15!important}#services .card{gap:22px!important}#services .card h3{font-size:32px!important}#services .card>div{flex-basis:100%!important}
+#rules .card h3{font-size:19px!important;overflow-wrap:anywhere}#rules .card>div:first-child>span{width:46px!important;height:46px!important}
+#events>.glass{padding:18px!important;gap:14px!important}#events>.glass>div{grid-template-columns:1fr!important;gap:8px!important}
+#events>.glass>div>div{display:grid!important;grid-template-columns:1fr auto;align-items:center;padding:12px 14px!important;gap:2px 12px!important}
+#events>.glass>div>div>div:nth-child(2){font-size:23px!important}#events>.glass>div>div>div:nth-child(even){justify-self:end}
+.sky,.land,.neth,.undr{min-height:170px!important;box-shadow:inset 0 0 0 999px rgba(5,8,15,.5)!important}.sky h3,.land h3,.neth h3,.undr h3{font-size:27px!important}
+#lore .card>span{font-size:13px!important;letter-spacing:2px!important}
+#join{padding-bottom:56px!important}#join>.glass{margin-top:28px!important;padding:26px 16px!important;border-radius:24px!important}
+.mq{font-size:17px!important;gap:28px!important}.mq>span{gap:28px!important}
+footer>div{flex-direction:column;text-align:center}
+#new .card{display:grid!important;grid-template-columns:auto 1fr;align-items:center;column-gap:14px!important;row-gap:12px!important}
+#new .card>*:nth-child(n+3){grid-column:1/-1!important}#new .card>div:first-child{width:96px!important;height:96px!important;zoom:.6}
+#top>div>.pt{display:none}#top>div>.fl:nth-child(1),#top>div>.fl:nth-child(2){zoom:.4}
+#top>div>.fl:nth-child(1){left:10px!important;top:42px!important}#top>div>.fl:nth-child(2){right:14px!important;top:46px!important}
+}
+@media (max-width:350px){#top>div>.fl:nth-child(1),#top>div>.fl:nth-child(2){display:none}#new .card:nth-child(2)>div:nth-child(4){zoom:.82}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 <style>[data-off] :is(.fl,.cube,.pt,.mq,.bk,.bm,.dr,.rg,.sh,.pr,.tw),[data-off] .buy::before,.orb[data-off]{animation-play-state:paused!important}</style></head>
@@ -214,7 +247,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 <h2 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Сила, данжи и <span class="sh">легендарки</span></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B3C6DD">Свежий мир после вайпа, больше 25 легендарок, каждая в одном экземпляре, и честное ПвП без дешёвых комбо.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px">
 <div class="card rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(255,70,90,0.35); padding: 30px; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(circle at 85% 0%, rgba(255,30,60,0.28), transparent 55%), linear-gradient(160deg, rgba(40,6,12,0.85), rgba(12,4,8,0.9))">
 <div aria-hidden="true" style="position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center">
 <div class="pr" style="position: absolute; inset: 18px; border-radius: 50%; border: 2px solid rgba(255,90,110,0.8)"></div>
@@ -280,7 +313,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 </div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center"><img class="fl" src="a/b463884530.png" alt="Золотая корона Монарха с синими, красными и зелёными камнями" style="width: 100%; max-width: 420px; height: auto"></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; margin-top: 18px">
 <div class="card glass rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); padding: 30px; display: flex; flex-direction: column; gap: 14px">
 <div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(102,217,255,0.22), rgba(10,108,255,0.22)); border: 1px solid rgba(102,217,255,0.3); color: #9BE6FF"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-3 4 3 4-3 4 3v12M4 21h16M10 21v-5a2 2 0 0 1 4 0v5"></path></svg></div>
 <h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: 28px">Данж на легу</h3>
