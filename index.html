@@ -52,6 +52,16 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 @keyframes pr{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}@keyframes tw{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.08)}}
 .pr{animation:pr 2.2s ease-out infinite}.mn{box-shadow:0 0 48px 12px rgba(255,40,60,.7),inset -10px -8px 0 rgba(0,0,0,.25)}.tw{animation:tw 3s ease-in-out infinite}
+/* монарх */
+#mon{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:20px;border:1px solid rgba(255,200,90,.55);background:linear-gradient(120deg,rgba(255,190,70,.22),rgba(255,150,20,.06));align-self:flex-start;max-width:100%}
+#mon[hidden],#monskin[hidden]{display:none}#mon>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+#mon [data-ava]{--s:8px;position:relative;flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.35)}#mon [data-ava]:empty{display:none}
+.mon-l{display:flex;align-items:center;gap:8px;font-family:'MC',monospace;font-size:14px;letter-spacing:2px;color:#FFD27A}.mon-l b{width:9px;height:9px;border-radius:50%;background:#5CFF9D;flex:none}#mon[data-old] .mon-l b{background:#C9A15A}
+#mon strong{font-family:'MC',monospace;font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.05;background:linear-gradient(90deg,#FFE36E,#FF9A1F);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}.mon-t{font-size:14px;line-height:1.4;color:#E6D6B0}
+#monskin{--s:10px;position:relative;width:calc(16*var(--s));height:calc(32*var(--s))}#monskin::after{content:'';position:absolute;left:-25%;right:-25%;bottom:-16px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,180,50,.55),transparent);z-index:-1}
+#monbox{position:relative;z-index:0}#monbox[data-on]>img{max-width:calc(150px)!important;margin-bottom:-6px;position:relative;z-index:2}
+.px{position:absolute;image-rendering:pixelated;background-repeat:no-repeat}
+@media (max-width:640px){#monskin{--s:7px}#monbox[data-on]>img{max-width:110px!important}#mon{align-self:stretch}#mon [data-ava]{--s:7px;width:56px;height:56px}}
 /* телефон */
 @media (max-width:640px){
 .hd{padding:12px 12px 0!important}
@@ -309,9 +319,10 @@ footer>div{flex-direction:column;text-align:center}
 <span style="font-family: 'MC', monospace; font-size: 16px; letter-spacing: 3px; color: #FFD27A">НОВЫЙ ИВЕНТ</span>
 <h3 style="margin: 0; font-family: 'MC', monospace; font-weight: 600; font-size: clamp(38px, 5vw, 60px); line-height: 1; color: #FFE7B3">Монарх</h3>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6D6B0">Случайный игрок получает корону, +7 к Силе, свечение и золотой ник. Снять корону нельзя. Убей Монарха, и всё это станет твоим.</p>
+<div id="mon" hidden><i data-ava></i><div><span class="mon-l"><b></b><span data-lab></span></span><strong data-nick></strong><span class="mon-t" data-sub></span></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">+7 к Силе</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">золотой ник</span><span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,190,70,0.16); color: #FFE0A0">корона достаётся убийце</span></div>
 </div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center"><img class="fl" src="a/b463884530.png" alt="Золотая корона Монарха с синими, красными и зелёными камнями" style="width: 100%; max-width: 420px; height: auto"></div>
+<div id="monbox" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><img class="fl" src="a/b463884530.png" alt="Золотая корона Монарха с синими, красными и зелёными камнями" style="width: 100%; max-width: 420px; height: auto"><div id="monskin" role="img" hidden></div></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; margin-top: 18px">
 <div class="card glass rv" data-mousemove="glow" style="border-radius: 24px; border: 1px solid rgba(102,217,255,0.2); padding: 30px; display: flex; flex-direction: column; gap: 14px">
@@ -710,6 +721,19 @@ class Component extends DCLogic {
 }
 
 const app=new Component({}),V=app.renderVals();if('IntersectionObserver'in window){const io=new IntersectionObserver(l=>l.forEach(x=>x.target.toggleAttribute('data-off',!x.isIntersecting)),{rootMargin:'120px'});document.querySelectorAll('section,.orb').forEach(e=>io.observe(e))}for(const n of ['click','mousemove','mouseleave'])document.querySelectorAll('[data-'+n+']').forEach(e=>e.addEventListener(n,V[e.getAttribute('data-'+n)]));
+(()=>{const $=i=>document.getElementById(i),m=$('mon'),f=$('monskin'),box=$('monbox'),q=x=>m.querySelector('[data-'+x+']');let last='';
+const px=(o,u,v,w,h,x,y,src,H)=>{const d=document.createElement('div');d.className='px';const s=n=>'calc('+n+'*var(--s))';d.style.cssText='left:'+s(x)+';top:'+s(y)+';width:'+s(w)+';height:'+s(h)+';background-size:'+s(64)+' '+s(H)+';background-position:'+s(-u)+' '+s(-v);d.style.backgroundImage='url('+src+')';o.append(d);return d};
+const draw=(src,slim,H)=>{const a=slim?3:4,N=H>32;f.textContent='';const p=(...z)=>px(f,...z,src,H);
+p(8,8,8,8,4,0);p(20,20,8,12,4,8);p(44,20,a,12,4-a,8);p(4,20,4,12,4,20);if(N){p(36,52,a,12,12,8);p(20,52,4,12,8,20);p(20,36,8,12,4,8);p(44,36,a,12,4-a,8);p(52,52,a,12,12,8);p(4,36,4,12,4,20);p(4,52,4,12,8,20)}else{p(44,20,4,12,12,8).style.transform='scaleX(-1)';p(4,20,4,12,8,20).style.transform='scaleX(-1)'}p(40,8,8,8,4,0);
+const v=q('ava');v.textContent='';px(v,8,8,8,8,0,0,src,H);px(v,40,8,8,8,0,0,src,H)};
+const show=(d,old)=>{const key=JSON.stringify([d,old]);if(key===last)return;last=key;m.hidden=false;m.toggleAttribute('data-old',!!old||!d.n);q('lab').textContent=d.n?(old?'ПОСЛЕДНИЙ МОНАРХ':'СЕЙЧАС МОНАРХ'):'КОРОНА СВОБОДНА';q('nick').textContent=d.n||'Монарха нет';q('sub').textContent=d.n?'Убей его, и корона твоя':'Скоро её получит новый игрок';
+const off=()=>{f.hidden=true;box.removeAttribute('data-on');q('ava').textContent=''};if(!d.n||!d.h){off();return}
+const src='https://textures.minecraft.net/texture/'+d.h,i=new Image;i.onload=()=>{if(last!==key)return;draw(src,d.s,i.naturalHeight*64/i.naturalWidth);f.setAttribute('aria-label','Скин Монарха '+d.n);f.hidden=false;box.setAttribute('data-on','')};i.onerror=off;i.src=src};
+const parse=l=>{const c=x=>x.replace(/§./g,'');const a=l.find(x=>c(x.n).startsWith('♛'));if(!a)return null;const t=c(a.n);if(!t.startsWith('♛ Монарх:'))return{};const n=t.slice(9).trim();if(!/^\w{2,16}$/.test(n))return null;const b=l.find(x=>c(x.n).startsWith('➤ Убей')),h=b?(a.i+b.i).replace(/-/g,'').toLowerCase():'';return{n,h:/^[0-9a-f]{64}$/.test(h)&&!/^0+$/.test(h)?h.replace(/^0+/,''):'',s:!!b&&/§r$/.test(b.n)}};
+const S=[['https://api.mcstatus.io/v2/status/java/classicsmp.vanilla.men',x=>({n:x.name_raw||'',i:x.uuid||''})],['https://api.mcsrvstat.us/3/classicsmp.vanilla.men',x=>({n:x.name_raw||x.name||'',i:x.uuid||''})]];
+const load=async()=>{for(const [u,g] of S)try{const j=await(await fetch(u,{cache:'no-store'})).json();const d=parse(((j.players||{}).list||[]).map(g));if(d){try{localStorage.setItem('mon',JSON.stringify(d))}catch(e){}show(d);return}}catch(e){}
+let d=null;try{d=JSON.parse(localStorage.getItem('mon'))}catch(e){}if(d&&d.n)show(d,1);else if(Date.now()<Date.UTC(2026,11,26,18,45))show({n:'KosHey',h:'fc288234743a1928d6b96e252e7d1f1ff69854d4d6d97cd00c1a7f4a886277da',s:false})};
+load();setInterval(()=>document.hidden||load(),60000)})();
 </script>
 </body>
 </html>
