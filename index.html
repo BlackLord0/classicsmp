@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>MP=fetch('https://api.mcstatus.io/v2/status/java/s16.joinserver.xyz:25617?query=false',{cache:'no-store',signal:AbortSignal.timeout(7000)}).then(x=>x.json());MP.catch(()=>{})</script>
 <title>Classic SMP — ванильный сервер Minecraft</title>
 <meta name="description" content="Ванильный SMP-сервер Minecraft 1.21.11 с системой Силы, данжами и легендарками. IP: classicsmp.vanilla.men">
 <meta name="theme-color" content="#05080F">
@@ -833,11 +834,11 @@ let p=null;try{p=JSON.parse(localStorage.getItem('monp'))}catch(e){}if(p&&p[0]==
 f.textContent='';f.hidden=true;box.setAttribute('data-on','');box.setAttribute('data-3d','');ava('');make(d,k)};
 const PIC=f.querySelector('.m3'),DAV=(q('ava').style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)||[])[1]||'';
 const parse=l=>{const c=x=>x.replace(/§./g,'');const a=l.find(x=>c(x.n).startsWith('♛'));if(!a)return null;const t=c(a.n);if(!t.startsWith('♛ Монарх:'))return{};const n=t.slice(9).trim();if(!/^\w{2,16}$/.test(n))return null;const b=l.find(x=>c(x.n).startsWith('➤ Убей')),h=b?(a.i+b.i).replace(/-/g,'').toLowerCase():'';return{n,h:/^[0-9a-f]{64}$/.test(h)&&!/^0+$/.test(h)?h.replace(/^0+/,''):'',s:!!b&&/забери§8 /.test(b.n),o:b&&/^§7➤§[0-9a-d] /.test(b.n)?+/его§8 /.test(b.n):+!l.some(x=>c(x.n)===n),w:b?(x=>x==='7'?0:x==='d'?7:x?parseInt(x,16):n==='KosHey'?9:0)((b.n.match(/^§7➤§([0-9a-d]) /)||[])[1]):0}};
-const S=[['https://api.mcstatus.io/v2/status/java/classicsmp.vanilla.men',x=>({n:x.name_raw||'',i:x.uuid||''})],['https://api.mcsrvstat.us/3/classicsmp.vanilla.men',x=>({n:x.name_raw||x.name||'',i:x.uuid||''})]];
-const load=async()=>{for(const [u,g] of S)try{const j=await(await fetch(u,{cache:'no-store'})).json();const d=parse(((j.players||{}).list||[]).map(g));if(d){try{localStorage.setItem('mon3',JSON.stringify(d))}catch(e){}show(d);return}}catch(e){}
+const A='https://api.mcstatus.io/v2/status/java/',S=[[A+'s16.joinserver.xyz:25617?query=false',x=>({n:x.name_raw||'',i:x.uuid||''})],[A+'classicsmp.vanilla.men?query=false',x=>({n:x.name_raw||'',i:x.uuid||''})],['https://api.mcsrvstat.us/3/classicsmp.vanilla.men',x=>({n:x.name_raw||x.name||'',i:x.uuid||''})]];
+const load=async()=>{let e=window.MP;window.MP=0;for(const [u,g] of S)try{const p=e||fetch(u,{cache:'no-store',signal:AbortSignal.timeout(7000)}).then(x=>x.json());e=0;const j=await p;const d=parse(((j.players||{}).list||[]).map(g));if(d){try{localStorage.setItem('mon3',JSON.stringify({...d,t:Date.now()}))}catch(e){}show(d);return}}catch(e){}
 };
-{let d=null;try{d=JSON.parse(localStorage.getItem('mon3'))}catch(e){}show({...(d&&(d.n||!d.h)?d:DEF),o:1})}
-document.addEventListener('selectstart',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());load();setInterval(()=>document.hidden||load(),60000)})();
+{let d=null;try{d=JSON.parse(localStorage.getItem('mon3'))}catch(e){}show({...(d&&(d.n||!d.h)?d:DEF),o:d&&Date.now()-d.t<18e4?d.o:1})}
+document.addEventListener('selectstart',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());load();const F=()=>document.hidden||load();setInterval(F,30000);document.addEventListener('visibilitychange',F)})();
 </script>
 </body>
 </html>
