@@ -831,7 +831,7 @@ const src='https://textures.minecraft.net/texture/'+d.h,i=new Image;i.crossOrigi
 const parse=l=>{const c=x=>x.replace(/§./g,'');const a=l.find(x=>c(x.n).startsWith('♛'));if(!a)return null;const t=c(a.n);if(!t.startsWith('♛ Монарх:'))return{};const n=t.slice(9).trim();if(!/^\w{2,16}$/.test(n))return null;const b=l.find(x=>c(x.n).startsWith('➤ Убей')),h=b?(a.i+b.i).replace(/-/g,'').toLowerCase():'';return{n,h:/^[0-9a-f]{64}$/.test(h)&&!/^0+$/.test(h)?h.replace(/^0+/,''):'',s:!!b&&/§r(§m.*)?$/.test(b.n),w:b?parseInt((b.n.match(/§m§([0-9a-c])$/)||[])[1],16)||0:0}};
 const S=[['https://api.mcstatus.io/v2/status/java/classicsmp.vanilla.men',x=>({n:x.name_raw||'',i:x.uuid||''})],['https://api.mcsrvstat.us/3/classicsmp.vanilla.men',x=>({n:x.name_raw||x.name||'',i:x.uuid||''})]];
 const load=async()=>{for(const [u,g] of S)try{const j=await(await fetch(u,{cache:'no-store'})).json();const d=parse(((j.players||{}).list||[]).map(g));if(d){try{localStorage.setItem('mon',JSON.stringify(d))}catch(e){}show(d);return}}catch(e){}
-let d=null;try{d=JSON.parse(localStorage.getItem('mon'))}catch(e){}if(d&&d.n)show(d,1);else if(Date.now()<Date.UTC(2026,11,26,18,45))show({n:'KosHey',h:'fc288234743a1928d6b96e252e7d1f1ff69854d4d6d97cd00c1a7f4a886277da',s:false})};
+let d=null;try{d=JSON.parse(localStorage.getItem('mon'))}catch(e){}if(d&&d.n)show(d,1);else if(Date.now()<Date.UTC(2026,11,26,18,45))show({n:'KosHey',h:'fc288234743a1928d6b96e252e7d1f1ff69854d4d6d97cd00c1a7f4a886277da',s:false,w:9})};
 document.addEventListener('selectstart',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());load();setInterval(()=>document.hidden||load(),60000)})();
 </script>
 </body>
