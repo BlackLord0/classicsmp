@@ -1,0 +1,31 @@
+# Забирает ресурспак с сервера и кладёт на сайт, чтобы игроки качали его отсюда.
+# Новый пак: поменяй VER и SHA и сохрани файл.
+name: pack
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pack.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+env:
+  VER: '73'
+  SHA: '165c1e5fba1f9842e7eb1c43bcbe589f188de0ce'
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p pack
+          curl -fsS --retry 5 --retry-all-errors --max-time 300 -o "pack/ClassicSMP-$VER.zip" "http://s16.joinserver.xyz:25952/ClassicSMP-$VER.zip"
+          echo "$SHA  pack/ClassicSMP-$VER.zip" | sha1sum -c -
+          git config user.name classicsmp-bot
+          git config user.email bot@classicsmp.fun
+          git add pack
+          git diff --cached --quiet || (git commit -m "Ресурспак $VER" && git pull --rebase && git push)
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
