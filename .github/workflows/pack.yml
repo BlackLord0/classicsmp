@@ -1,5 +1,5 @@
-# Забирает ресурспак с сервера и кладёт на сайт, чтобы игроки качали его отсюда.
-# Новый пак: поменяй VER и SHA и сохрани файл.
+# Собирает новый ресурспак из прошлого и кладёт на сайт, чтобы игроки качали его отсюда.
+# Новый пак: поменяй OLD, VER, SHA и правки в скрипте, потом сохрани файл.
 name: pack
 on:
   push:
@@ -10,8 +10,9 @@ permissions:
   contents: write
   pages: write
 env:
-  VER: '73'
-  SHA: '165c1e5fba1f9842e7eb1c43bcbe589f188de0ce'
+  OLD: '73'
+  VER: '74'
+  SHA: '5d4b9e099bdcd00c6f98d85e770f1e02c3e465ff'
 jobs:
   pack:
     runs-on: ubuntu-latest
@@ -19,8 +20,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p pack
-          curl -fsS --retry 5 --retry-all-errors --max-time 300 -o "pack/ClassicSMP-$VER.zip" "http://s16.joinserver.xyz:25952/ClassicSMP-$VER.zip"
+          cp "pack/ClassicSMP-$OLD.zip" "pack/ClassicSMP-$VER.zip"
+          cat > /tmp/add.py <<'E'
+          import zipfile,sys,hashlib,json
+          f=sys.argv[1];z=zipfile.ZipFile(f,'a')
+          def put(n,t):
+              o=z.NameToInfo.pop(n,None)
+              if o: z.filelist.remove(o)
+              i=zipfile.ZipInfo(n,(2026,1,1,0,0,0));i.compress_type=0;z.writestr(i,t)
+          A='assets/minecraft/'
+          put(A+'atlases/items.json','{"sources":[{"type":"directory","source":"custom","prefix":"custom/"}]}')
+          for m,k in (('short',1.25),('tall',1.0)):
+              n=A+'models/custom/dragonrend_%s_arrow.json'%m;d=json.loads(z.read(n))
+              for e in d['elements']:
+                  e['from'][1]+=k;e['to'][1]+=k
+                  if 'rotation' in e: e['rotation']['origin'][1]+=k
+              put(n,json.dumps(d,separators=(',',':'),sort_keys=True))
+          z.close();print(hashlib.sha1(open(f,'rb').read()).hexdigest())
+          E
+          python3 /tmp/add.py "pack/ClassicSMP-$VER.zip"
           echo "$SHA  pack/ClassicSMP-$VER.zip" | sha1sum -c -
           git config user.name classicsmp-bot
           git config user.email bot@classicsmp.fun
